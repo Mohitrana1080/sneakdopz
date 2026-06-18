@@ -1,0 +1,73 @@
+-- -------------------------------------------------------------------
+-- DATABASE SCHEMA SCRIPT FOR SNEAKDOPEZ (SHOESTORE)
+-- Compatible with most SQL database systems (MySQL, PostgreSQL, SQLite)
+-- -------------------------------------------------------------------
+
+-- Drop tables if they exist to allow clean re-creation
+DROP TABLE IF EXISTS order_items;
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS products;
+
+---
+-- 1. PRODUCTS TABLE
+-- Primary table holding all shoe inventory details
+---
+CREATE TABLE products (
+    product_id INTEGER PRIMARY KEY, -- Unique identifier
+    name TEXT NOT NULL,            -- Full name of the shoe
+    category TEXT NOT NULL,        -- Broad category (e.g., 'Running', 'Classic Sneakers', 'Leather')
+    price REAL NOT NULL,           -- Price in currency
+    description TEXT,              -- A brief description or model detail
+    image_url TEXT,                -- URL to the product image
+    stock_quantity INTEGER NOT NULL DEFAULT 0 -- Current number of pairs in stock
+);
+
+---
+-- 2. SAMPLE DATA INSERTION FOR PRODUCTS
+---
+INSERT INTO products (product_id, name, category, price, description, image_url, stock_quantity) VALUES
+(101, 'Air Runner', 'Running', 2599.00, 'Lightweight running shoe for performance', 'url_for_air_runner.jpg', 55),
+(102, 'Classic Sneaker', 'Classic Sneakers', 4500.00, 'Casual everyday sneaker, white leather', 'url_for_classic_sneaker.jpg', 82),
+(103, 'Mountain Hiker', 'Running', 6999.00, 'Durable, water-proof hiking boots', 'url_for_mountain_hiker.jpg', 23),
+(104, 'Alfred Black Boot', 'Leather', 6999.00, 'Men''s Black Lace Up Leather Boot', 'url_for_alfred_boot.jpg', 15),
+(105, 'Speedcat OG', 'Classic Sneakers', 9999.00, 'For All Time Red-PUMA White', 'url_for_speedcat.jpg', 40);
+
+
+---
+-- 3. USERS TABLE
+-- Stores login information
+---
+CREATE TABLE users (
+    user_id INTEGER PRIMARY KEY,   -- Unique identifier for the user
+    email TEXT UNIQUE NOT NULL,    -- User's email (unique login identifier)
+    password_hash TEXT NOT NULL    -- Hashed password for security
+);
+
+---
+-- 4. ORDERS TABLE
+-- Tracks customer purchases
+---
+CREATE TABLE orders (
+    order_id INTEGER PRIMARY KEY,        -- Unique identifier for the order
+    user_id INTEGER NOT NULL,            -- Foreign Key linking to the users table
+    order_date TEXT NOT NULL,            -- Date of the order (using TEXT for simplicity)
+    total_amount REAL NOT NULL,          -- Total monetary value of the order
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+---
+-- 5. ORDER_ITEMS TABLE
+-- Links products to specific orders (many-to-many relationship)
+---
+CREATE TABLE order_items (
+    order_item_id INTEGER PRIMARY KEY,   -- Unique identifier for the order item
+    order_id INTEGER NOT NULL,           -- Foreign Key linking to the orders table
+    product_id INTEGER NOT NULL,         -- Foreign Key linking to the products table
+    quantity INTEGER NOT NULL,           -- Number of this product ordered
+    FOREIGN KEY (order_id) REFERENCES orders(order_id),
+    FOREIGN KEY (product_id) REFERENCES products(product_id)
+);
+
+-- Example SQL Query to check the inserted data:
+-- SELECT * FROM products;

@@ -1,0 +1,74 @@
+create database sneakdopz;
+use sneakdopz;
+CREATE TABLE user (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    phone VARCHAR(15)
+);
+ALTER TABLE user ADD COLUMN address VARCHAR(255);
+desc user;
+CREATE TABLE shoes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    category ENUM('leather', 'running', 'classic') NOT NULL,
+    price INT NOT NULL
+);
+INSERT INTO shoes (name, category, price) VALUES
+('Plain Men Leather Shoes', 'leather', 1599),
+('Tan Leather Elowen Brogue Oxfords', 'leather', 5999),
+('LOUIS STITCH', 'leather', 1999),
+('Classic Formal Genuine Leather Slip-on Shoes', 'leather', 1899),
+('Genuine Leather Tan Black Italian', 'leather', 1199),
+('Patent Leather Chunky Sole Black Loafers with Golden Lion Logo', 'leather', 5999),
+('Luxurious Patent Leather Pointed', 'leather', 4999),
+('Spring/Autumn Women\'s Metal Skin Soft Noodles Casual Shoes', 'leather', 999),
+('Simple High Heels', 'leather', 899),
+('Hirels', 'leather', 1200),
+('Alfred Black Lace Up Boot', 'leather', 6999),
+('Bugatti', 'leather', 5099),
+('Zara Leather Welted Shoes', 'leather', 4999),
+('Zara Leather Penny Loafers', 'leather', 2599);
+INSERT INTO shoes (name, category, price) VALUES
+('Air Jordan 1 Mid SE', 'classic', 8250),
+('Air Jordan 1 Low SE', 'classic', 10999),
+('Women\'s Jordan Shoes', 'classic', 12599),
+('Air Jordan 1 Mid', 'classic', 10917),
+('Air Jordan 4 Retro Industrial Blue', 'classic', 10917),
+('Men Nike Jordan Retro 4', 'classic', 10999),
+('Nike Dunk Low Retro', 'classic', 11995),
+('Women\'s adidas Originals Campus 00s Casual Shoes', 'classic', 8999),
+('Forum Mid Shoes', 'classic', 11999),
+('Adidas Originals Men\'s CAMPUS 00s Black Casual Sneakers', 'classic', 9899),
+('Blktop Rider Preppy Sneakers', 'classic', 5199),
+('Puma Palermo Lth Unisex Round Toe Lace Ups Sneakers', 'classic', 6999),
+('Speedcat OG Sneakers', 'classic', 9999),
+('Future Rider Soft', 'classic', 5799),
+('Easy Rider Vintage', 'classic', 5599);
+INSERT INTO shoes (name, category, price) VALUES
+('RedTape Runner', 'running', 1200),
+('Nike Pegasus Trail 5 Women\'s', 'running', 12799),
+('Nike Vomero Plus', 'running', 15299),
+('Nike Zoom Fly 6', 'running', 15999),
+('Nike Zoom Vomero 5', 'running', 11899),
+('Nike Men\'s Structure 26', 'running', 15999),
+('Runfalcon 5', 'running', 6599),
+('Switch', 'running', 4799),
+('Skyrocket Lite', 'running', 3799),
+('adidas Ultradream Dna', 'running', 15799),
+('SEGA Men\'s Black Marathon', 'running', 799),
+('Red Tape Men Drift+ Mesh ETPU Walking Shoes', 'running', 2599),
+('SEGA - Juno', 'running', 850),
+('Red Tape Men Mesh ETPU Walking Sports Shoes', 'running', 2399);
+select * from shoes;
+CREATE TABLE transactions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    shoe_id INT NOT NULL,
+    quantity INT NOT NULL DEFAULT 1,
+    total_price INT NOT NULL,
+    purchase_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE,
+    FOREIGN KEY (shoe_id) REFERENCES shoes(id) ON DELETE CASCADE
+);
